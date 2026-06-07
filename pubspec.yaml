@@ -28,7 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 
-ddependencies:
+dependencies:
   flutter:
     sdk: flutter
 
@@ -64,8 +64,6 @@ flutter:
 
   assets:
     - lib/images/
-dependencies:
-  shared_preferences: ^2.5.5
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
