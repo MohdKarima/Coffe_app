@@ -1,9 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'login_view.dart';
 
 class HomeView extends StatelessWidget {
   final String userName;
 
   const HomeView({super.key, required this.userName});
+
+  Future<void> logout(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setBool('isLoggedIn', false);
+    await prefs.remove('userName');
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginView()),
+      (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +39,9 @@ class HomeView extends StatelessWidget {
                     backgroundColor: Colors.brown,
                     child: const Icon(Icons.person, color: Colors.white),
                   ),
+
                   const SizedBox(width: 12),
+
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -37,13 +55,17 @@ class HomeView extends StatelessWidget {
                       ),
                     ],
                   ),
+
                   const Spacer(),
-                  CircleAvatar(
-                    radius: 28,
-                    backgroundColor: Colors.white,
-                    child: Icon(
-                      Icons.shopping_bag_outlined,
-                      color: Colors.black,
+
+                  IconButton(
+                    onPressed: () {
+                      logout(context);
+                    },
+                    icon: const Icon(
+                      Icons.logout,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                      size: 25,
                     ),
                   ),
                 ],
@@ -83,7 +105,9 @@ class HomeView extends StatelessWidget {
                               ),
                             ),
                           ),
+
                           const SizedBox(height: 12),
+
                           const Text(
                             "Caramel Macchiato Melt",
                             style: TextStyle(
@@ -92,7 +116,9 @@ class HomeView extends StatelessWidget {
                               fontStyle: FontStyle.italic,
                             ),
                           ),
+
                           const SizedBox(height: 8),
+
                           const Text(
                             "Enjoy up to 30 points on our freshly prepped, caramel drizzle roasts this weekend!",
                             style: TextStyle(
@@ -120,8 +146,10 @@ class HomeView extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(height: 15),
 
+              const SizedBox(height: 25),
+
+              // Menu title
               Row(
                 children: [
                   const Text(
@@ -132,9 +160,11 @@ class HomeView extends StatelessWidget {
                       fontSize: 12,
                     ),
                   ),
+
                   const Spacer(),
+
                   Text(
-                    "8 BREWS MATCHING",
+                    "4 BREWS MATCHING",
                     style: TextStyle(
                       color: Colors.grey.shade600,
                       fontSize: 10,
@@ -158,7 +188,7 @@ class HomeView extends StatelessWidget {
                   productCard(
                     image: "lib/images/Espresso Double shot.png",
                     title: "Espresso Double shot",
-                    price: "12 AED",
+                    price: "10 AED",
                     rating: "4.9",
                   ),
                 ],
@@ -179,31 +209,11 @@ class HomeView extends StatelessWidget {
                     image: "lib/images/Almond Croissant.png",
                     title: "Almond Croissant",
                     price: "25 AED",
-                    rating: "4.9",
+                    rating: "4.8",
                   ),
                 ],
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget categoryButton(String text, bool selected) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        decoration: BoxDecoration(
-          color: selected ? Colors.brown : Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(25),
-        ),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: selected ? Colors.white : Colors.black,
-            fontWeight: FontWeight.bold,
           ),
         ),
       ),
@@ -241,6 +251,7 @@ class HomeView extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
+
                 Positioned(
                   right: 5,
                   top: 5,
@@ -261,7 +272,9 @@ class HomeView extends StatelessWidget {
                 ),
               ],
             ),
+
             const Spacer(),
+
             const Text(
               "HOT COFFEE",
               style: TextStyle(
@@ -270,16 +283,21 @@ class HomeView extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+
             const Spacer(),
+
             Row(
               children: [
                 Text(
                   price,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
+
                 const Spacer(),
-                CircleAvatar(
+
+                const CircleAvatar(
                   backgroundColor: Color(0xFF1B0702),
                   child: Icon(Icons.add, color: Colors.white),
                 ),
